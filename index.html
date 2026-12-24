@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Regalito de Navidad · La Vie en Rose</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fbf7f2;
+      --paper: #fffdf9;
+      --ink: #2f2420;
+      --muted: #76635b;
+      --rose: #b85c6e;
+      --rose-soft: #f2dce0;
+      --gold: #c69c6d;
+      --border: #eadfd6;
+      --shadow: 0 12px 34px rgba(64, 40, 32, 0.07);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Lora', Georgia, serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(232, 180, 188, 0.28), transparent 42%),
+        radial-gradient(circle at 88% 22%, rgba(198, 156, 109, 0.16), transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(232, 180, 188, 0.22), transparent 45%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* Portada / Intro */
+    header.hero {
+      min-height: 76vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 72px 22px 48px;
+      position: relative;
+    }
+
+    .eyebrow {
+      font-size: 0.82rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 16px;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    header.hero h1 {
+      font-size: clamp(2.6rem, 7vw, 4.2rem);
+      line-height: 1.08;
+      margin-bottom: 18px;
+    }
+
+    header.hero h1 em {
+      font-style: italic;
+      color: var(--rose);
+      font-weight: 400;
+    }
+
+    .hero-intro {
+      max-width: 540px;
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin-bottom: 34px;
+    }
+
+    .scroll-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 26px;
+      border-radius: 999px;
+      background: var(--rose);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.92rem;
+      letter-spacing: 0.04em;
+      box-shadow: 0 8px 20px rgba(184, 92, 110, 0.28);
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .scroll-btn:hover { transform: translateY(-2px); opacity: 0.94; }
+
+    /* Secciones */
+    section {
+      padding: 56px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .section-tag {
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.9rem, 5vw, 2.6rem);
+      line-height: 1.15;
+    }
+
+    .divider {
+      width: 56px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--rose), transparent);
+      margin: 14px auto 0;
+    }
+
+    /* 1. Video */
+    .video-frame {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .video-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 13px;
+      overflow: hidden;
+      background: #1f1715;
+    }
+
+    .video-wrap video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .video-caption {
+      text-align: center;
+      font-size: 0.88rem;
+      font-style: italic;
+      color: var(--muted);
+      margin-top: 12px;
+      padding-bottom: 2px;
+    }
+
+    /* 2. Cartita */
+    .letter-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: clamp(28px, 6vw, 52px);
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .letter-card::before {
+      content: "✿";
+      position: absolute;
+      top: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--rose-soft);
+      color: var(--rose);
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+      border: 1px solid var(--border);
+    }
+
+    .letter-body p {
+      margin-bottom: 18px;
+      font-size: 1.02rem;
+    }
+
+    .letter-body p:last-child { margin-bottom: 0; }
+
+    .letter-signature {
+      margin-top: 26px;
+      text-align: right;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.45rem;
+      color: var(--rose);
+    }
+
+    /* 3. Jagger y Lana */
+    .pets-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .pets-photo {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: linear-gradient(135deg, #f5e6e8, #f2eadf);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pets-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .pets-photo-placeholder {
+      text-align: center;
+      color: var(--muted);
+      padding: 24px;
+      font-style: italic;
+      font-size: 0.95rem;
+    }
+
+    .pets-letter {
+      padding: clamp(26px, 5vw, 44px);
+    }
+
+    .pets-letter p {
+      margin-bottom: 16px;
+      font-size: 1rem;
+    }
+
+    .pets-letter p:last-of-type { margin-bottom: 0; }
+
+    /* 4. Checklist 12 Dates */
+    .dates-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: clamp(24px, 5vw, 42px);
+      box-shadow: var(--shadow);
+    }
+
+    .dates-progress {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 7px;
+      background: var(--rose-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--rose), var(--gold));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .dates-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .date-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .date-item:hover { border-color: var(--rose); }
+
+    .date-item input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      border-radius: 6px;
+      border: 1.8px solid var(--rose);
+      margin-top: 2px;
+      cursor: pointer;
+      position: relative;
+      background: #fff;
+      transition: background 0.2s ease;
+    }
+
+    .date-item input[type="checkbox"]:checked {
+      background: var(--rose);
+    }
+
+    .date-item input[type="checkbox"]:checked::after {
+      content: "✓";
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .date-item.done {
+      background: #fdf6f7;
+      border-color: var(--rose-soft);
+    }
+
+    .date-item.done .date-title {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .date-month {
+      font-size: 0.74rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--rose);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .date-title {
+      font-size: 0.98rem;
+      color: var(--ink);
+    }
+
+    footer {
+      text-align: center;
+      padding: 44px 22px 68px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <!-- 1. PORTADA / INTRODUCCIÓN -->
+  <header class="hero">
+    <p class="eyebrow">Navidad 2026</p>
+    <h1>Un pequeño regalito<br /><em>para los dos</em></h1>
+    <p class="hero-intro">
+      Quise guardar en este rincón nuestra historia, unas palabras desde el corazón,
+      un mensaje muy especial de Jagger y Lana, y doce citas para seguir eligiéndonos todo el año.
+    </p>
+    <a class="scroll-btn" href="#video">Empezar ↓</a>
+  </header>
+
+  <main class="container">
+    <!-- 2. VIDEO PRINCIPAL -->
+    <section id="video">
+      <div class="section-header">
+        <span class="section-tag">Nuestra historia</span>
+        <h2>La Vie en Rose</h2>
+        <div class="divider"></div>
+      </div>
+
+      <div class="video-frame">
+        <div class="video-wrap">
+          <video controls playsinline preload="metadata" poster="portada.jpg">
+            <source src="video.mp4" type="video/mp4" />
+            Tu navegador no puede reproducir este video.
+          </video>
+        </div>
+        <p class="video-caption">Sube el volumen y disfrútalo con calma.</p>
+      </div>
+    </section>
+
+    <!-- 3. CARTITA DE VÍCTOR -->
+    <section id="carta">
+      <div class="section-header">
+        <span class="section-tag">Para ti</span>
+        <h2>Mi cartita de Navidad</h2>
+        <div class="divider"></div>
+      </div>
+
+      <article class="letter-card">
+        <div class="letter-body">
+          <p><em>[Aquí irá tu cartita — la redactamos juntos en cuanto quieras.]</em></p>
+        </div>
+        <p class="letter-signature">Con todo mi amor, Víctor</p>
+      </article>
+    </section>
+
+    <!-- 4. JAGGER Y LANA -->
+    <section id="jagger-y-lana">
+      <div class="section-header">
+        <span class="section-tag">Con patitas y cariño</span>
+        <h2>Jagger y Lana también te escribieron</h2>
+        <div class="divider"></div>
+      </div>
+
+      <article class="pets-card">
+        <div class="pets-photo">
+          <img
+            src="jagger-y-lana.jpg"
+            alt="Jagger y Lana"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+          />
+          <div class="pets-photo-placeholder" style="display:none;">
+            🐾 Aquí aparecerá la foto de Jagger y Lana (archivo <code>jagger-y-lana.jpg</code>)
+          </div>
+        </div>
+        <div class="pets-letter">
+          <p><em>[Aquí irá la cartita de Jagger y Lana — la redactamos enseguida.]</em></p>
+          <p class="letter-signature">— Jagger y Lana 🐾</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- 5. CHECKLIST DE 12 DATES -->
+    <section id="dates">
+      <div class="section-header">
+        <span class="section-tag">Un año de planes juntos</span>
+        <h2>12 Dates · Una por cada mes</h2>
+        <div class="divider"></div>
+      </div>
+
+      <div class="dates-card">
+        <div class="dates-progress">
+          <span>Nuestro progreso</span>
+          <strong id="progress-text">0 / 12 vividas</strong>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+
+        <ul class="dates-list" id="dates-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Hecho con amor · Navidad 2026
+  </footer>
+
+  <script>
+    const DATES = [
+      { mes: "Enero", titulo: "Date #1 — Por definir" },
+      { mes: "Febrero", titulo: "Date #2 — Por definir" },
+      { mes: "Marzo", titulo: "Date #3 — Por definir" },
+      { mes: "Abril", titulo: "Date #4 — Por definir" },
+      { mes: "Mayo", titulo: "Date #5 — Por definir" },
+      { mes: "Junio", titulo: "Date #6 — Por definir" },
+      { mes: "Julio", titulo: "Date #7 — Por definir" },
+      { mes: "Agosto", titulo: "Date #8 — Por definir" },
+      { mes: "Septiembre", titulo: "Date #9 — Por definir" },
+      { mes: "Octubre", titulo: "Date #10 — Por definir" },
+      { mes: "Noviembre", titulo: "Date #11 — Por definir" },
+      { mes: "Diciembre", titulo: "Date #12 — Por definir" }
+    ];
+
+    const STORAGE_KEY = "navidad-2026-12-dates";
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch (_) {}
+
+    const listEl = document.getElementById("dates-list");
+    const progressText = document.getElementById("progress-text");
+    const progressFill = document.getElementById("progress-fill");
+
+    function updateProgress() {
+      const doneCount = DATES.filter((_, i) => Boolean(saved[i])).length;
+      progressText.textContent = `${doneCount} / ${DATES.length} vividas`;
+      progressFill.style.width = `${(doneCount / DATES.length) * 100}%`;
+    }
+
+    DATES.forEach((d, idx) => {
+      const li = document.createElement("li");
+      li.className = "date-item" + (saved[idx] ? " done" : "");
+
+      const cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.checked = Boolean(saved[idx]);
+      cb.id = `date-${idx}`;
+
+      const content = document.createElement("div");
+      content.innerHTML = `<span class="date-month">${d.mes}</span><span class="date-title">${d.titulo}</span>`;
+
+      function toggle(checked) {
+        saved[idx] = checked;
+        li.classList.toggle("done", checked);
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch (_) {}
+        updateProgress();
+      }
+
+      cb.addEventListener("change", (e) => toggle(e.target.checked));
+      li.addEventListener("click", (e) => {
+        if (e.target !== cb) {
+          cb.checked = !cb.checked;
+          toggle(cb.checked);
+        }
+      });
+
+      li.appendChild(cb);
+      li.appendChild(content);
+      listEl.appendChild(li);
+    });
+
+    updateProgress();
+  </script>
+</body>
+</html>
