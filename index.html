@@ -374,6 +374,87 @@
       font-size: 0.88rem;
       font-style: italic;
     }
+
+    /* Galería 2027 */
+    .gallery-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px 28px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .gallery-badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: var(--rose-soft);
+      color: var(--rose);
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .gallery-copy {
+      max-width: 540px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .polaroid-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 0 auto 30px;
+      max-width: 620px;
+    }
+
+    @media (max-width: 600px) {
+      .polaroid-row { grid-template-columns: 1fr; max-width: 260px; }
+    }
+
+    .polaroid {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 10px 16px;
+      box-shadow: 0 8px 20px rgba(64, 40, 32, 0.06);
+      transition: transform 0.25s ease;
+    }
+
+    .polaroid:nth-child(1) { transform: rotate(-2deg); }
+    .polaroid:nth-child(2) { transform: rotate(1.2deg); }
+    .polaroid:nth-child(3) { transform: rotate(-1.4deg); }
+    .polaroid:hover { transform: rotate(0deg) translateY(-3px); }
+
+    .polaroid-frame {
+      aspect-ratio: 4 / 3;
+      border-radius: 6px;
+      border: 1.5px dashed #decac2;
+      background: linear-gradient(145deg, #fbf4ef, #f6e7e9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--rose);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+    }
+
+    .polaroid-caption {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .gallery-note {
+      margin-top: 14px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
   </style>
 </head>
 <body>
@@ -468,6 +549,48 @@
         </div>
 
         <ul class="dates-list" id="dates-list"></ul>
+      </div>
+    </section>
+    <!-- 6. GALERÍA 2027 -->
+    <section id="galeria">
+      <div class="section-header">
+        <span class="section-tag">Nuestra galería compartida</span>
+        <h2>Recuerdos 2027 · Por comenzar</h2>
+        <div class="divider"></div>
+      </div>
+
+      <div class="gallery-card">
+        <span class="gallery-badge">Por comenzar en 2027</span>
+        <p class="gallery-copy">
+          Este álbum apenas va a empezar en 2027. Aquí iremos guardando las fotos de nuestras 12 citas, escapadas y momentos cotidianos para volver a vivirlos siempre.
+        </p>
+
+        <div class="polaroid-row" aria-hidden="true">
+          <div class="polaroid">
+            <div class="polaroid-frame">2027</div>
+            <div class="polaroid-caption">Primera cita</div>
+          </div>
+          <div class="polaroid">
+            <div class="polaroid-frame">2027</div>
+            <div class="polaroid-caption">Nuestra escapada</div>
+          </div>
+          <div class="polaroid">
+            <div class="polaroid-frame">2027</div>
+            <div class="polaroid-caption">Momentos en casa</div>
+          </div>
+        </div>
+
+        <a
+          class="scroll-btn"
+          href="https://drive.google.com/drive/folders/1ZM9w-yi944XmrJifdWSGLcYcS11Y9z31"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Abrir álbum compartido 2027
+        </a>
+        <p class="gallery-note">
+          Guarda aquí nuestras fotos directo desde el celular para ir llenando esta galería.
+        </p>
       </div>
     </section>
   </main>
