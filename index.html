@@ -611,6 +611,47 @@
       border-color: var(--rose);
       color: var(--rose);
     }
+
+    /* Cierre · Fotito Huasteca */
+    .closing-section {
+      padding: 40px 0 28px;
+      text-align: center;
+    }
+
+    .closing-polaroid {
+      display: inline-block;
+      max-width: 480px;
+      width: 100%;
+      background: #fff;
+      padding: 14px 14px 28px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      box-shadow: 0 18px 40px rgba(64, 40, 32, 0.11);
+      transform: rotate(-1deg);
+      transition: transform 0.3s ease;
+    }
+
+    .closing-polaroid:hover {
+      transform: rotate(0deg);
+    }
+
+    .closing-polaroid img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 6px;
+    }
+
+    .closing-love {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 600;
+      font-size: clamp(2rem, 5.5vw, 2.7rem);
+      color: var(--rose);
+      margin-top: 18px;
+      line-height: 1.1;
+      letter-spacing: 0.02em;
+    }
   </style>
 </head>
 <body>
@@ -620,7 +661,7 @@
     <h1>Un pequeño regalito</h1>
     <p class="hero-intro">
       Quise guardar en este rincón nuestra historia, unas palabras desde el corazón
-      y doce citas para seguir eligiéndonos todo el año.
+      y doce citas para seguir creando momentos bonitos.
     </p>
     <a class="scroll-btn" href="#video">Empezar ↓</a>
   </header>
@@ -747,6 +788,14 @@
           Guarda aquí nuestras fotos directo desde el celular para ir llenando esta galería.
         </p>
       </div>
+    </section>
+
+    <!-- CIERRE · FOTITO HUASTECA -->
+    <section id="cierre" class="closing-section">
+      <figure class="closing-polaroid">
+        <img src="huasteca.jpg" alt="Caminando juntos por la Huasteca" loading="lazy" />
+        <figcaption class="closing-love">¡Te amo!</figcaption>
+      </figure>
     </section>
   </main>
 
