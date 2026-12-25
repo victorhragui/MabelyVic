@@ -591,7 +591,11 @@
     }
 
     .relock-wrap {
-      text-align: center;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
       margin-top: 24px;
     }
 
@@ -720,9 +724,11 @@
         <div class="letter-unlocked" id="letter-unlocked">
           <div class="letter-body" id="letter-decrypted-body"></div>
           <div class="relock-wrap">
+            <button type="button" class="relock-btn" id="music-toggle-btn">♪ Pausar música</button>
             <button type="button" class="relock-btn" id="relock-btn">Volver a sellar carta</button>
           </div>
         </div>
+        <audio id="letter-audio" src="carta-musica.mp3" preload="auto" loop></audio>
       </article>
     </section>
 
@@ -921,14 +927,85 @@
       errEl.textContent = "";
     }
 
+    const letterAudio = document.getElementById("letter-audio");
+    const musicToggleBtn = document.getElementById("music-toggle-btn");
+    const mainVideo = document.querySelector("#video video");
+    let fadeTimer = null;
+
+    function stopLetterMusic(resetTime) {
+      if (fadeTimer) { clearInterval(fadeTimer); fadeTimer = null; }
+      if (letterAudio) {
+        letterAudio.pause();
+        if (resetTime) letterAudio.currentTime = 0;
+      }
+      if (musicToggleBtn) musicToggleBtn.textContent = "♪ Reanudar música";
+    }
+
+    function fadeInLetterMusic() {
+      if (!letterAudio) return;
+      if (fadeTimer) { clearInterval(fadeTimer); fadeTimer = null; }
+      const targetVol = 0.65;
+      let vol = 0.02;
+      try { letterAudio.volume = vol; } catch (_) {}
+      const playPromise = letterAudio.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(() => {
+          if (musicToggleBtn) musicToggleBtn.textContent = "♪ Reproducir música";
+        });
+      }
+      if (musicToggleBtn) musicToggleBtn.textContent = "♪ Pausar música";
+      fadeTimer = setInterval(() => {
+        vol = Math.min(targetVol, vol + 0.04);
+        try { letterAudio.volume = vol; } catch (_) {}
+        if (vol >= targetVol) {
+          clearInterval(fadeTimer);
+          fadeTimer = null;
+        }
+      }, 90);
+    }
+
+    if (musicToggleBtn && letterAudio) {
+      musicToggleBtn.addEventListener("click", () => {
+        if (letterAudio.paused) {
+          if (mainVideo && !mainVideo.paused) mainVideo.pause();
+          try { letterAudio.volume = 0.65; } catch (_) {}
+          letterAudio.play().then(() => {
+            musicToggleBtn.textContent = "♪ Pausar música";
+          }).catch(() => {});
+        } else {
+          stopLetterMusic(false);
+        }
+      });
+    }
+
+    if (mainVideo) {
+      mainVideo.addEventListener("play", () => {
+        if (letterAudio && !letterAudio.paused) stopLetterMusic(false);
+      });
+    }
+
     formEl.addEventListener("submit", async (e) => {
       e.preventDefault();
       errEl.textContent = "";
+      // Desbloquear reproducción en iOS Safari dentro del gesto de clic
+      let primed = false;
+      if (letterAudio) {
+        try {
+          if (mainVideo && !mainVideo.paused) mainVideo.pause();
+          letterAudio.volume = 0;
+          letterAudio.currentTime = 0;
+          const p = letterAudio.play();
+          if (p && typeof p.catch === "function") p.catch(() => {});
+          primed = true;
+        } catch (_) {}
+      }
       try {
         const htmlContent = await decryptLetter(inputEl.value);
         openLetter(htmlContent);
         inputEl.value = "";
+        fadeInLetterMusic();
       } catch (_) {
+        if (primed) stopLetterMusic(true);
         errEl.textContent = "Esa fecha no coincide… intenta de nuevo (DDMMAAAA).";
         inputEl.focus();
         inputEl.select();
@@ -936,6 +1013,7 @@
     });
 
     relockBtn.addEventListener("click", () => {
+      stopLetterMusic(true);
       unlockedEl.classList.remove("open");
       bodyEl.innerHTML = "";
       lockEl.style.display = "block";
