@@ -455,6 +455,162 @@
       font-size: 0.84rem;
       color: var(--muted);
     }
+
+    /* Carta sellada / cifrada */
+    .letter-lock {
+      text-align: center;
+      padding: 18px 8px 10px;
+    }
+
+    .wax-seal {
+      width: 62px;
+      height: 62px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #d47688, var(--rose) 65%, #913f50);
+      color: #fffdf9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.55rem;
+      box-shadow: 0 10px 22px rgba(184, 92, 110, 0.3), inset 0 0 0 4px rgba(255, 253, 249, 0.22);
+    }
+
+    .letter-lock h3 {
+      font-size: 1.65rem;
+      margin-bottom: 8px;
+    }
+
+    .letter-hint {
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 440px;
+      margin: 0 auto 22px;
+    }
+
+    .letter-hint strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .lock-form {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      max-width: 380px;
+      margin: 0 auto;
+    }
+
+    .lock-input {
+      flex: 1 1 180px;
+      padding: 12px 16px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-family: 'Lora', Georgia, serif;
+      font-size: 1rem;
+      letter-spacing: 0.14em;
+      text-align: center;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .lock-input:focus {
+      border-color: var(--rose);
+      box-shadow: 0 0 0 3px rgba(184, 92, 110, 0.14);
+    }
+
+    .lock-btn {
+      border: none;
+      cursor: pointer;
+      padding: 12px 24px;
+      border-radius: 999px;
+      background: var(--rose);
+      color: #fff;
+      font-family: 'Lora', Georgia, serif;
+      font-size: 0.94rem;
+      letter-spacing: 0.03em;
+      box-shadow: 0 8px 18px rgba(184, 92, 110, 0.26);
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .lock-btn:hover { transform: translateY(-1px); opacity: 0.95; }
+
+    .lock-error {
+      margin-top: 12px;
+      min-height: 1.3em;
+      font-size: 0.88rem;
+      color: #a63d52;
+    }
+
+    .letter-unlocked {
+      display: none;
+      animation: fadeLetter 0.55s ease;
+    }
+
+    .letter-unlocked.open {
+      display: block;
+    }
+
+    @keyframes fadeLetter {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .letter-ornament {
+      text-align: center;
+      color: var(--gold);
+      font-size: 1.15rem;
+      letter-spacing: 0.3em;
+      margin-bottom: 10px;
+    }
+
+    .letter-title {
+      text-align: center;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2rem;
+      font-style: italic;
+      font-weight: 600;
+      color: var(--rose);
+      margin-bottom: 22px;
+    }
+
+    .letter-salutation {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.35rem;
+      font-style: italic;
+      color: var(--ink);
+      margin-bottom: 18px !important;
+    }
+
+    .letter-unlocked .letter-body p {
+      margin-bottom: 16px;
+      text-align: left;
+    }
+
+    .relock-wrap {
+      text-align: center;
+      margin-top: 24px;
+    }
+
+    .relock-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-family: 'Lora', Georgia, serif;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .relock-btn:hover {
+      border-color: var(--rose);
+      color: var(--rose);
+    }
   </style>
 </head>
 <body>
@@ -498,10 +654,34 @@
       </div>
 
       <article class="letter-card">
-        <div class="letter-body">
-          <p><em>[Aquí irá tu cartita — la redactamos juntos en cuanto quieras.]</em></p>
+        <div class="letter-lock" id="letter-lock">
+          <div class="wax-seal" aria-hidden="true">✉</div>
+          <h3>Carta sellada para ti</h3>
+          <p class="letter-hint">
+            Pista: <strong>la fecha de nuestro primer mensaje de WhatsApp</strong><br />
+            <span style="font-size:0.84rem; opacity:0.85;">Formato: DDMMAAAA</span>
+          </p>
+          <form class="lock-form" id="letter-lock-form" autocomplete="off">
+            <input
+              type="password"
+              inputmode="numeric"
+              id="letter-pass"
+              class="lock-input"
+              placeholder="DDMMAAAA"
+              aria-label="Contraseña de la carta"
+              required
+            />
+            <button type="submit" class="lock-btn">Abrir carta</button>
+          </form>
+          <p class="lock-error" id="letter-error" role="alert"></p>
         </div>
-        <p class="letter-signature">Con todo mi amor, Víctor</p>
+
+        <div class="letter-unlocked" id="letter-unlocked">
+          <div class="letter-body" id="letter-decrypted-body"></div>
+          <div class="relock-wrap">
+            <button type="button" class="relock-btn" id="relock-btn">Volver a sellar carta</button>
+          </div>
+        </div>
       </article>
     </section>
 
@@ -662,6 +842,80 @@
     });
 
     updateProgress();
+
+    // Carta privada cifrada con AES-GCM
+    const ENCRYPTED_LETTER = {"salt":"gH/Ng5gHEukBDn8vEVbSHw==","iv":"66nGzNQNU0WDZUf2","data":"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"};
+    const lockEl = document.getElementById("letter-lock");
+    const unlockedEl = document.getElementById("letter-unlocked");
+    const bodyEl = document.getElementById("letter-decrypted-body");
+    const formEl = document.getElementById("letter-lock-form");
+    const inputEl = document.getElementById("letter-pass");
+    const errEl = document.getElementById("letter-error");
+    const relockBtn = document.getElementById("relock-btn");
+
+    function b64ToBytes(b64) {
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return bytes;
+    }
+
+    async function decryptLetter(rawPass) {
+      const clean = rawPass.replace(/\D/g, "");
+      const enc = new TextEncoder();
+      const keyMaterial = await crypto.subtle.importKey(
+        "raw",
+        enc.encode(clean),
+        "PBKDF2",
+        false,
+        ["deriveKey"]
+      );
+      const key = await crypto.subtle.deriveKey(
+        {
+          name: "PBKDF2",
+          salt: b64ToBytes(ENCRYPTED_LETTER.salt),
+          iterations: 100000,
+          hash: "SHA-256"
+        },
+        keyMaterial,
+        { name: "AES-GCM", length: 256 },
+        false,
+        ["decrypt"]
+      );
+      const plainBuf = await crypto.subtle.decrypt(
+        { name: "AES-GCM", iv: b64ToBytes(ENCRYPTED_LETTER.iv) },
+        key,
+        b64ToBytes(ENCRYPTED_LETTER.data)
+      );
+      return new TextDecoder().decode(plainBuf);
+    }
+
+    function openLetter(htmlContent) {
+      bodyEl.innerHTML = htmlContent;
+      lockEl.style.display = "none";
+      unlockedEl.classList.add("open");
+      errEl.textContent = "";
+    }
+
+    formEl.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      errEl.textContent = "";
+      try {
+        const htmlContent = await decryptLetter(inputEl.value);
+        openLetter(htmlContent);
+        inputEl.value = "";
+      } catch (_) {
+        errEl.textContent = "Esa fecha no coincide… intenta de nuevo (DDMMAAAA).";
+        inputEl.focus();
+        inputEl.select();
+      }
+    });
+
+    relockBtn.addEventListener("click", () => {
+      unlockedEl.classList.remove("open");
+      bodyEl.innerHTML = "";
+      lockEl.style.display = "block";
+    });
   </script>
 </body>
 </html>
